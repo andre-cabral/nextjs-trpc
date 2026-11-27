@@ -1,13 +1,24 @@
 import { noop } from '@tanstack/react-query';
 import { getQueryClient, HydrateClient, trpc } from '../trpc/server';
-import { ClientGreeting } from './client-greeting';
+import { TaskList } from './task-list';
 
 export default async function Home() {
-  await getQueryClient().query(trpc.hello.queryOptions({ text: 'world' })).catch(noop);
+  await getQueryClient()
+    .query(
+      trpc.task.create.queryOptions({
+        title: 'aaaa',
+        description: 'aaaa desc',
+      })
+    ).catch(noop);
+
+  await getQueryClient()
+    .query(
+      trpc.task.list.queryOptions()
+    ).catch(noop);
 
   return (
     <HydrateClient>
-      <ClientGreeting />
+      <TaskList />
     </HydrateClient>
   );
 }

@@ -1,8 +1,7 @@
 import {defaultShouldDehydrateQuery, QueryClient} from '@tanstack/react-query';
 import superjson from 'superjson';
 
-export function 
-makeQueryClient() {
+export function makeQueryClient() {
   return new QueryClient({
     defaultOptions: {
       queries: {
