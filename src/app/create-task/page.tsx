@@ -1,11 +1,11 @@
 import { HydrateClient } from '../../trpc/server';
-import CreateTaskForm from '../ui/create-task-form/create-task-form';
+import createTaskAction from '../actions/create-task-actions';
+import TaskForm from '../ui/task-form/task-form';
 
 export default async function CreateTask() {
-
   return (
     <HydrateClient>
-      <CreateTaskForm />
+      <TaskForm title='Create new task:' buttonText='Create task' submitAction={createTaskAction} />
     </HydrateClient>
   );
 }
