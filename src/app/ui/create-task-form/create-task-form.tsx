@@ -40,7 +40,7 @@ export default function CreateTaskForm() {
     
     const dataToValidate = Object.fromEntries(formData.entries());
     const validation = schema.safeParse(dataToValidate);
-    console.log(validation.success)
+
     setIsValid(validation.success);
   }
 
