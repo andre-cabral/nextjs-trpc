@@ -1,5 +1,5 @@
 'use client'
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import Form from 'next/form';
 import Link from 'next/link';
 import createTaskAction from '../../actions/create-task-actions';
@@ -8,16 +8,26 @@ import Loading from '../general/loading';
 import styles from './create-task-form.module.scss';
 
 export default function CreateTaskForm() {
+  // state to make sure the page has completely loaded, so we don't
+  // have problems with the form not submitting or validating correctly
+  const [isLoaded, setIsLoaded] = useState(false);
 
-  //using the state to show errors
+  // using the state to show errors
   const [error, setError] = useState(null);
+  
+  // state that sets on the onchange event of the form checking its validation
   const [isValid, setIsValid] = useState(false);
+
+  // state that checks if a task creation is being loaded
   const [isCreatingTask, setIsCreatingTask] = useState(false);
 
+  // submits the form. sets the isCreatingTask state to true on start
+  // and to false if an error happens
   const handleSubmit = async (formData) => {
     try {
       setIsCreatingTask(true);
       const result = await createTaskAction(formData);
+
     } catch (err) {
       setIsCreatingTask(false);
       setError(err.message);
@@ -30,9 +40,17 @@ export default function CreateTaskForm() {
     
     const dataToValidate = Object.fromEntries(formData.entries());
     const validation = schema.safeParse(dataToValidate);
-    
+    console.log(validation.success)
     setIsValid(validation.success);
   }
+
+  // effect that is executed when the page has finished loading
+  // and set the state that controls it
+  useEffect(() => {
+    setIsLoaded(true);
+  }, []);
+
+  if (!isLoaded) return <Loading />;
 
   return (
     <>
@@ -53,7 +71,7 @@ export default function CreateTaskForm() {
 
         {isCreatingTask && <Loading />}
 
-        <button disabled={!isValid || isCreatingTask} className={`${styles.button}`} type="submit">Create task</button>
+        <button disabled={!isValid || isCreatingTask} type="submit">Create task</button>
       </Form>
       {error && <p style={{ color: 'red' }}>{error}</p>}
     </>
