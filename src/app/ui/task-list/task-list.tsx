@@ -32,13 +32,15 @@ export function TaskList() {
       return (
         <>
           <Link className={`${styles.link}`} href="/create-task">Create new task</Link>
-          {
-            taskQuery.data.map( (item) => {
-              return (
-                <TaskCard key={`task-id-${item.id}`} task={item} />
-              );
-            })
-          }
+          <div className={`${styles.container}`}>
+            {
+              taskQuery.data.map( (item) => {
+                return (
+                  <TaskCard key={`task-id-${item.id}`} task={item} />
+                );
+              })
+            }
+          </div>
         </>
       );
       ;

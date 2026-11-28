@@ -2,7 +2,12 @@
   display: block;
   font-size: 26px;
   color: $white;
-  background-color: $lightGrey;
+  background-color: $grey;
   padding: 20px;
   margin: 20px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
 }

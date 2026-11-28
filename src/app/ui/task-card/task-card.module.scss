@@ -3,16 +3,55 @@
   margin: 0 20px 20px;
   padding: 20px;
   display: flex;
+  flex-wrap: wrap;
+  box-sizing: border-box;
+  width: 100%;
+
+  @media (min-width: #{$breakpointLarge}) {
+    width: 450px;
+    flex-grow: 1;
+  }
 }
+
 .task {
-  width: 80%;
+  width: 100%;
 }
+
 .title {
   font-size: 16px;
   font-weight: bold;
   color: $black;
 }
+
 .description {
   font-size: 16px;
   color: $grey;
+}
+
+.date {
+  margin-top: 14px;
+  font-size: 14px;
+  color: $grey;
+}
+
+.buttonsContainer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+
+.button {
+  display: block;
+  box-sizing: border-box;
+  width: 120px;
+  height: 72px;
+  font-size: 26px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  border: none;
+  color: $white;
+  background-color: $grey;
+  padding: 20px;
+  margin: 20px;
 }

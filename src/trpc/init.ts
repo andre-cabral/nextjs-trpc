@@ -18,7 +18,7 @@ const t = initTRPC
   });
 
 // It is a good practice to not export
-// the entire t-object
+// the entire t-object, only what willbe used externally
 export const createTRPCRouter = t.router;
 export const createCallerFactory = t.createCallerFactory;
 export const baseProcedure = t.procedure;

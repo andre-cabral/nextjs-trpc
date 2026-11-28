@@ -2,7 +2,7 @@
   display: block;
   font-size: 26px;
   color: $white;
-  background-color: $lightGrey;
+  background-color: $grey;
   padding: 20px;
   margin: 20px;
 }
@@ -29,11 +29,4 @@
 .value {
   font-size: 16px;
   color: $black;
-}
-
-.button {
-}
-
-.buttonDisabled {
-  opacity: 40%;
 }
