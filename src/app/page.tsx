@@ -1,6 +1,6 @@
 import { noop } from '@tanstack/react-query';
 import { getQueryClient, HydrateClient, trpc } from '../trpc/server';
-import { TaskList } from './task-list';
+import { TaskList } from './ui/task-list/task-list';
 
 export default async function Home() {
   await getQueryClient()
@@ -11,6 +11,7 @@ export default async function Home() {
       })
     ).catch(noop);
 
+  // getting a list with all the tasks
   await getQueryClient()
     .query(
       trpc.task.list.queryOptions()

@@ -15,16 +15,24 @@ export const appRouter = createTRPCRouter({
         .query(async (opts) => {
           const { input } = opts;
           // return the task with the given ID
-          const user = await db.task.findById(input);
-          return user;
+          const task = await db.task.findById(input);
+          return task;
         }),
       create: baseProcedure
         .input(z.object({ title: z.string(), description: z.string() }))
         .query(async (opts) => {
           const { input } = opts;
           // Create a new task
-          const user = await db.task.create(input);
-          return user;
+          const task = await db.task.create(input);
+          return task;
+        }),
+      delete: baseProcedure
+        .input(z.object({ id: z.string() }))
+        .query(async (opts) => {
+          const { input } = opts;
+          // Create a new task
+          const task = await db.task.delete(input);
+          return task;
         }),
   },
 });

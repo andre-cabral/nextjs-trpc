@@ -24,8 +24,7 @@
       }
     ],
     "paths": {
-      "@/app/*": ["./app/*"],
-      "@/public/*": ["./public/*"]
+      "@/app/*": ["./src/app/*"]
     }
   },
   "include": [

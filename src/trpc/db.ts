@@ -6,9 +6,9 @@ const tasks: Task[] = [];
 // database procedures
 export const db = {
   task: {
-    findAll: async () => tasks,
+    findAll: async () => tasks.filter((task => task.id !== '')),
     findById: async (id: string) => tasks.find((task) => task.id === id),
-    create: async (data: { 
+    create: async (data: {
       title: string,
       description: string,
     }) => {
@@ -19,6 +19,29 @@ export const db = {
       };
       tasks.push(newTask);
       return newTask;
+    },
+    delete: async (data: {
+      id: string,
+    }) => {
+      const emptyTask : Task = {
+        id: '',
+        title: '',
+        description: '',
+        creationDate: 0,
+      }
+
+      let idIndex;
+      tasks.forEach((item, index) => {
+        if (item.id === data.id) {
+          idIndex = index;
+        }
+      });
+      if(idIndex) {
+        tasks[idIndex] = emptyTask;
+        return tasks[idIndex];
+      } else {
+        throw new Error('No task with the requested id was found.');
+      }
     },
   },
 };
