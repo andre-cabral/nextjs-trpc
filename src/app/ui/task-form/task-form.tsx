@@ -19,7 +19,14 @@ function SubmitButton({isValid, buttonText}) {
   );
 }
 
-export default function TaskForm({submitAction, title, buttonText}) {
+export default function TaskForm({
+  submitAction,
+  title,
+  buttonText,
+  defaultId = '',
+  defaultTitle = '',
+  defaultDescription = '',
+}) {
   // using the state to make sure the page has completely loaded, so we don't
   // have problems with the form not submitting or not validating correctly
   const [isLoaded, setIsLoaded] = useState(false);
@@ -65,14 +72,16 @@ export default function TaskForm({submitAction, title, buttonText}) {
         
         <h1 className={`${styles.title}`}>{title}</h1>
 
+        <input defaultValue={defaultId} type="hidden" name="idValue" id="idValue" />
+
         <div className={`${styles.container}`}>
           <label htmlFor="titleValue">Title:</label>
-          <input className={`${styles.value}`} name="titleValue" id="titleValue" />
+          <input defaultValue={defaultTitle} className={`${styles.value}`} name="titleValue" id="titleValue" />
         </div>
 
         <div className={`${styles.container}`}>
           <label htmlFor="descriptionValue">Description:</label>
-          <input className={`${styles.value}`} name="descriptionValue" id="descriptionValue" />
+          <input defaultValue={defaultDescription} className={`${styles.value}`} name="descriptionValue" id="descriptionValue" />
         </div>
 
         <SubmitButton buttonText={buttonText} isValid={isValid} />

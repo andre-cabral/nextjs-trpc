@@ -7,7 +7,13 @@ const tasks: Task[] = [];
 export const db = {
   task: {
     findAll: async () => tasks.filter((task => task.id !== '')),
-    findById: async (id: string) => tasks.find((task) => task.id === id),
+    findById: async (id: string) => tasks.find((task) => task.id === id) || 
+      {
+        id: '',
+        title: '',
+        description: '',
+        creationDate: 0,
+      },
     create: async (data: {
       title: string,
       description: string,
@@ -19,6 +25,33 @@ export const db = {
       };
       tasks.push(newTask);
       return newTask;
+    },
+    edit: async (data: {
+      id: string,
+      title: string,
+      description: string,
+    }) => {
+      let idIndex;
+      let creationDate;
+      tasks.forEach((item, index) => {
+        if (item.id === data.id) {
+          idIndex = index;
+          creationDate = item.creationDate;
+        }
+      });
+      if (idIndex !== undefined) {
+        const updatedTask : Task = {
+          id: data.id,
+          title: data.title,
+          description: data.description,
+          creationDate
+        }
+        tasks[idIndex] = updatedTask;
+
+        return tasks[idIndex];
+      } else {
+        throw new Error('No task with the requested id was found.');
+      }
     },
     delete: async (data: {
       id: string,
@@ -36,7 +69,7 @@ export const db = {
           idIndex = index;
         }
       });
-      if(idIndex) {
+      if(idIndex !== undefined) {
         tasks[idIndex] = emptyTask;
         return tasks[idIndex];
       } else {
