@@ -1,7 +1,7 @@
 'use server'
-import { noop } from '@tanstack/react-query';
 import { redirect } from 'next/navigation'
-import { getQueryClient, trpc } from '../../trpc/server';
+import { revalidatePath } from 'next/cache';
+import { caller } from '../../trpc/server';
 import { schema } from '../../types/task-zod-schema';
 
 const createTaskAction = async (formData) => {
@@ -16,13 +16,11 @@ const createTaskAction = async (formData) => {
     // if the validation succeds, use a query
     // to create a new task
     try {
-      await getQueryClient()
-        .query(
-          trpc.task.create.queryOptions({
-            title: dataToValidate.titleValue,
-            description: dataToValidate.descriptionValue,
-          })
-        )
+      //doing direct with caller to prevent <!DOCTYPE JSON Error
+      await caller.task.create({
+        title: dataToValidate.titleValue,
+        description: dataToValidate.descriptionValue,
+      });
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Error creating task';
 
@@ -32,6 +30,10 @@ const createTaskAction = async (formData) => {
       return { error: message };
     }
 
+    // prevents the cache from not showing the changes
+    revalidatePath('/');
+
+    // does the redirect
     redirect('/');
   };
 

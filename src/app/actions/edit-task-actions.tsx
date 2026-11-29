@@ -1,7 +1,7 @@
 'use server'
-import { noop } from '@tanstack/react-query';
 import { redirect } from 'next/navigation'
-import { getQueryClient, trpc } from '../../trpc/server';
+import { revalidatePath } from 'next/cache';
+import { caller } from '../../trpc/server';
 import { schemaWithId } from '../../types/task-zod-schema';
 
 const editTaskAction = async (formData) => {
@@ -16,14 +16,11 @@ const editTaskAction = async (formData) => {
     // if the validation succeds, use a query
     // to edit the task    
     try {
-      await getQueryClient()
-        .query(
-          trpc.task.edit.queryOptions({
-            id: dataToValidate.idValue,
-            title: dataToValidate.titleValue,
-            description: dataToValidate.descriptionValue,
-          })
-        )
+      await caller.task.edit({
+        id: dataToValidate.idValue,
+        title: dataToValidate.titleValue,
+        description: dataToValidate.descriptionValue,
+      })
     } catch (err) {
       const message = err instanceof Error ? err.message : 'Error editing task';
 
@@ -33,6 +30,10 @@ const editTaskAction = async (formData) => {
       return { error: message };
     }
 
+    // prevents the cache from not showing the changes
+    revalidatePath('/');
+
+    // does the redirect
     redirect('/');
   };
 

@@ -1,6 +1,7 @@
 'use client'
 import { useState, useEffect } from 'react';
 import { useFormStatus } from "react-dom";
+import { isRedirectError } from 'next/dist/client/components/redirect-error';
 import Form from 'next/form';
 import Link from 'next/link';
 import { schema } from '../../../types/task-zod-schema';
@@ -42,7 +43,16 @@ export default function TaskForm({
   const handleSubmit = async (formData) => {
     try {
       const result = await submitAction(formData);
+      
+      // if an error happens inside the submitAction it doesnt
+      // triggers the catch on this file, it just returns a result with
+      // the error message, so we also need this error message
+      if (result?.error) {
+        setError(result.error);
+      }
     } catch (err) {
+      // prevent the NEXT_REDIRECT error
+      if (isRedirectError(err)) throw err;
       setError(err.message);
     }
   };
