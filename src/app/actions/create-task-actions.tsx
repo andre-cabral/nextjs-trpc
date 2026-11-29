@@ -15,18 +15,24 @@ const createTaskAction = async (formData) => {
 
     // if the validation succeds, use a query
     // to create a new task
-    await getQueryClient()
-    .query(
-      trpc.task.create.queryOptions({
-        title: dataToValidate.titleValue,
-        description: dataToValidate.descriptionValue,
-      })
-    )
-    .then(
-      //if the task is created successfully, redirect to the tasks list
-      redirect('/')
-    )
-    .catch(noop);
+    try {
+      await getQueryClient()
+        .query(
+          trpc.task.create.queryOptions({
+            title: dataToValidate.titleValue,
+            description: dataToValidate.descriptionValue,
+          })
+        )
+    } catch (err) {
+      const message = err instanceof Error ? err.message : 'Error creating task';
+
+      // if an error happens, return. 
+      // the return stops the function
+      // and prevents the redirect
+      return { error: message };
+    }
+
+    redirect('/');
   };
 
   export default createTaskAction;

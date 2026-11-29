@@ -38,7 +38,7 @@ export const appRouter = createTRPCRouter({
         .input(z.object({ id: z.string() }))
         .query(async (opts) => {
           const { input } = opts;
-          // Create a new task
+          // delete the task
           const task = await db.task.delete(input);
           return task;
         }),
