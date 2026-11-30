@@ -7,7 +7,20 @@
   margin: 20px;
 }
 
+.notask {
+  display: block;
+  font-size: 26px;
+  color: $black;
+  padding: 20px;
+  margin: 20px;
+}
+
 .container {
   display: flex;
   flex-wrap: wrap;
+}
+
+.invisible {
+  height: 20px;
+  margin: 1rem 0;
 }

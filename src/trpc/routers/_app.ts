@@ -42,6 +42,36 @@ export const appRouter = createTRPCRouter({
           const task = await db.task.delete(input);
           return task;
         }),
+      getInfiniteTasks: baseProcedure
+        .input(
+          z.object({
+            limit: z.number().min(1).max(50).default(10),
+            cursor: z.string().nullish(),
+          })
+        )
+        .query(async ({ input }) => {
+          const { limit, cursor } = input;
+
+          // the take gets limit + 1 to check if there is more elements
+          // and if there are, it indicates we have more pages
+          const items = await db.task.findMany({
+            take: limit + 1,
+            cursor: cursor ? { id: cursor } : undefined,
+          });
+
+          // here we remove the extra item that checks the next page
+          // and adds its value the the next cursor variable.
+          let nextCursor: typeof cursor | undefined = undefined;
+          if (items.length > limit) {
+            const nextItem = items.pop();
+            nextCursor = nextItem?.id;
+          }
+
+          return {
+            items,
+            nextCursor,
+          };
+        }),
   },
 });
 
